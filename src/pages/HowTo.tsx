@@ -2,10 +2,7 @@ import { useRef, type ReactNode } from "react";
 import SEO from "@/components/SEO";
 import SectionHead from "@/components/SectionHead";
 import { cn } from "@/lib/cn";
-
-// Support line printed on the in-bay "How to use the simulator" sign. It is not the studio's main
-// number (site.phone), so it lives here instead of in site-config.
-const techLine = { display: "(626) 240-2225", tel: "+16262402225" };
+import { site } from "@/data/site-config";
 
 // A highlight over a screenshot. x/y/w/h are percentages of the image, so they scale with it.
 type Mark = { x: number; y: number; w: number; h: number };
@@ -301,8 +298,8 @@ export default function HowTo() {
             How to use the golf simulator at Swing Theory in Old Town Pasadena. Choose the practice
             range or a course on the screen, place the ball in the dark green area, wait for the
             screen to turn green, then swing. If anything goes wrong, call{" "}
-            <a href={`tel:${techLine.tel}`} className="text-gold underline underline-offset-4">
-              {techLine.display}
+            <a href={`tel:${site.phone.tel}`} className="text-gold underline underline-offset-4">
+              {site.phone.display}
             </a>
             .
           </p>
@@ -390,10 +387,10 @@ export default function HowTo() {
       <section className="py-14 md:pb-28">
         <div className="wrap">
           <a
-            href={`tel:${techLine.tel}`}
+            href={`tel:${site.phone.tel}`}
             className="block rounded-full bg-green-700 text-white text-center font-disp font-extrabold px-6 py-5 text-[clamp(1.1rem,3.2vw,1.9rem)] hover:bg-green-600 transition"
           >
-            Call {techLine.display} for any technical issues
+            Call {site.phone.display} for any technical issues
           </a>
         </div>
       </section>

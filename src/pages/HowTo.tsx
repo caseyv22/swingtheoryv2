@@ -297,8 +297,8 @@ export default function HowTo() {
           <p className="max-w-[54ch] mt-6 text-[clamp(1.05rem,1.6vw,1.25rem)] text-[#e7e4d8] font-light">
             How to use the golf simulator at Swing Theory in Old Town Pasadena. Choose the practice
             range or a course on the screen, place the ball in the dark green area, wait for the
-            screen to turn green, then swing. If anything goes wrong, call{" "}
-            <a href={`tel:${site.phone.tel}`} className="text-gold underline underline-offset-4">
+            screen to turn green, then swing. If anything goes wrong, text{" "}
+            <a href={`sms:${site.phone.tel}`} className="text-gold underline underline-offset-4">
               {site.phone.display}
             </a>
             .
@@ -387,10 +387,10 @@ export default function HowTo() {
       <section className="py-14 md:pb-28">
         <div className="wrap">
           <a
-            href={`tel:${site.phone.tel}`}
+            href={`sms:${site.phone.tel}`}
             className="block rounded-full bg-green-700 text-white text-center font-disp font-extrabold px-6 py-5 text-[clamp(1.1rem,3.2vw,1.9rem)] hover:bg-green-600 transition"
           >
-            Call {site.phone.display} for any technical issues
+            Text {site.phone.display} for any technical issues
           </a>
         </div>
       </section>

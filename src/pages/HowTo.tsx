@@ -103,7 +103,7 @@ function StepCards({ steps, className }: { steps: Step[]; className?: string }) 
           className={cn(
             "rounded-2xl border border-line bg-paper p-4 sm:p-5",
             // An odd last card in a two-column grid is centred, not left hanging.
-            steps.length === 5 && i === 4 && "md:col-span-2 md:w-1/2 md:justify-self-center",
+            className?.includes("grid-cols-2") && steps.length % 2 === 1 && i === steps.length - 1 && "md:col-span-2 md:w-1/2 md:justify-self-center",
           )}
         >
           <span className="font-disp font-extrabold text-gold-dk text-sm tracking-[0.12em]">
@@ -132,7 +132,7 @@ const rangeSteps: Step[] = [
     title: "Tap Practice",
     body: (
       <>
-        On the main screen, tap <Tap>Practice</Tap>, then <Tap>Practice range</Tap>.
+        On the main screen, tap <Tap>Practice</Tap>.
       </>
     ),
     shot: {
@@ -140,6 +140,21 @@ const rangeSteps: Step[] = [
       src: "main-menu",
       alt: "GSPro main screen with the Practice tile highlighted",
       marks: [box([333, 439, 556, 698])],
+    },
+  },
+  {
+    title: "Pick the practice range",
+    body: (
+      <>
+        Tap <Tap>GSPro Practice Range</Tap>.
+      </>
+    ),
+    shot: {
+      ...full,
+      h: 890,
+      src: "range-menu",
+      alt: "Practice Range menu with the GSPro Practice Range tile highlighted",
+      marks: [box([612, 805, 1026, 1285], [0, 0, 2576, 1433])],
     },
   },
   {
